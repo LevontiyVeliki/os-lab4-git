@@ -29,3 +29,9 @@ jobs:
         run: |
           docker run -d -p 8080:8080 --name test_app my-app:${{ github.sha }}
           curl --retry 6 --retry-delay 1 --retry-all-errors --fail http://127.0.0.1:8080/
+  ansible-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Ansible Lint
+        run: pipx run ansible-lint ansible_iac/setup_env.yml
