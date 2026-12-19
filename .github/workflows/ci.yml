@@ -35,3 +35,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Run Ansible Lint
         run: pipx run ansible-lint ansible_iac/setup_env.yml
+  compose-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Docker Compose
+        working-directory: monitoring
+        run: docker compose config
